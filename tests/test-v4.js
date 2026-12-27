@@ -17,7 +17,8 @@ if(RAW.length!==180)fail('products '+RAW.length);
 ['sheep_yogurt','creamcheese'].forEach(x=>{if(!ALLERGENS[0][2].includes(x))fail('milk '+x)});
 if(!ALLERGENS.find(a=>a[0]==='gluten')[2].includes('rye'))fail('gluten rye');
 // 2) азбучен ред в списъка по категории
-S.profile.birth='2026-04-24';bump();UI.tab='products';UI.psub='list';UI.pc='fruit';render();
+// бебе на 6 месеца спрямо днес (тестът не бива да зависи от датата, на която се пуска)
+{const b=parseD(T);b.setMonth(b.getMonth()-6);b.setDate(b.getDate()-10);S.profile.birth=ymd(b)}bump();UI.tab='products';UI.psub='list';UI.pc='fruit';render();
 const names=[...els.view.innerHTML.matchAll(/<span class="nm">([^<]+)<\\/span>/g)].map(m=>m[1]);
 const sorted=names.slice().sort((a,b)=>a.localeCompare(b,'bg'));
 console.log('fruit list:',names.slice(0,5).join(', '),'…');
