@@ -219,6 +219,10 @@ body.onb main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .update-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 10px 14px;margin-bottom:14px}
 .when-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;box-shadow:var(--shadow);padding:12px 14px;min-height:48px}
 .when-edit{color:var(--muted);font-weight:500;font-size:var(--fs-small);flex:none}
+.disc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:14px;font-weight:500;font-size:.9375rem;color:var(--ink);text-align:left}
+.disc-n{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--fs-small);flex:none}
+.chev{display:inline-block;transition:transform .15s}
+.disc[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .gq{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .gq .chip{min-height:34px;padding:6px 11px}
 .x{border:0;background:transparent;width:36px;height:36px;border-radius:8px;font-size:1.25rem;font-weight:500;color:var(--muted)}
@@ -2589,13 +2593,13 @@ function renderMealSheet(){
   <div class="field"><span class="label">Какво яде и колко грама</span>
     <div class="stack" style="gap:8px" id="m-items">${itemsHtml(d)}</div>
     <div class="row"><button class="btn sm soft" data-act="m-newdish">+ ${isPieces()?'Ястие':'Пюре'} от няколко продукта</button>${d._t>=0?`<button class="btn sm" data-act="m-target" data-i="-1">Готово с ${isPieces()?'ястието':'пюрето'}</button>`:''}</div>
-    ${rs.length?`<div><div class="tiny muted" style="margin-bottom:5px">Моите пюрета</div><div class="chips">${rs.map(r=>`<button class="chip" data-act="m-recipe" data-r="${r.id}">+ ${h(recipeName(r))}</button>`).join('')}</div></div>`:''}
+    ${rs.length?`<button class="disc" data-act="m-showr" aria-expanded="${d._showR?'true':'false'}"><span>Моите пюрета</span><span class="disc-n">${rs.length}<span class="chev" aria-hidden="true">▾</span></span></button>${d._showR?`<div class="chips">${rs.map(r=>`<button class="chip" data-act="m-recipe" data-r="${r.id}">+ ${h(recipeName(r))}</button>`).join('')}</div>`:''}`:''}
     ${newSel.length&&trials.length?`<div class="alert a-trial small">Тече изпитване на ${trials.map(t=>h(t.p.n)).join(', ')} (ден ${trials[0].day}/3). Ако добавиш и ${h(newSel.join(', '))}, при реакция няма да знаеш от кое е.</div>`:''}
     ${newSel.length>1?`<div class="alert a-trial small">Добавяш ${newSel.length} нови продукта наведнъж. Препоръчва се по един нов продукт на 2–3 дни.</div>`:''}
     ${allP.some(p=>st(p)==='react')?'<div class="alert a-react small">Продукт с отбелязана реакция. Дай го отново само след разговор с педиатъра.</div>':''}
     <div class="tiny muted">${d._t>=0?'Докосни продукт, за да го добавиш в пюрето.':'Докосни продукт, за да го добавиш самостоятелно.'}</div>
     <input class="input" type="search" id="m-q" placeholder="Търси продукт…" value="${h(d._q)}" autocomplete="off">
-    <div class="chips" id="m-pick"></div>
+    <div class="stack" id="m-pick" style="gap:8px"></div>
   </div>
   ${fut?'':`<div class="field"><span class="label">Хареса ли?</span><div class="likes">${LIKES.map(l=>`<button class="${d.like===l[0]?'on':''}" data-act="m-like" data-v="${l[0]}"><span>${l[1]}</span>${l[2]}</button>`).join('')}</div></div>
   <div class="field"><span class="label">Имаше ли реакция?</span><div class="seg"><button class="${!rx?'on':''}" data-act="m-noreact">Не</button><button class="${rx?'on':''}" data-act="m-rx">Да</button></div>
@@ -2620,8 +2624,14 @@ function renderPick(){
   const order=s=>s==='trial'?0:isIntro(s)?1:!s?2:3;
   let list=PLIST.filter(p=>!sel.has(p.id));
   if(q)list=list.filter(p=>p.n.toLowerCase().includes(q));else list=list.filter(p=>{const s=st(p.id);return s==='trial'||isIntro(s)});
+  const chip=p=>{const s=st(p.id);return `<button class="chip" data-act="m-add" data-p="${p.id}">+ ${h(p.n)}${!s?' <span class="tag t-new">нов</span>':s==='trial'?' <span class="tag t-trial">изпитване</span>':s==='react'?' <span class="tag t-react">реакция</span>':''}</button>`};
+  // Ново хранене без търсене: продуктите в изпитване се виждат, въведените са скрити – в азбучен ред след цъкване
+  if(!q&&!d._recipe){const az=(a,b)=>a.n.localeCompare(b.n,'bg');
+    const tri=list.filter(p=>st(p.id)==='trial').sort(az),ok=list.filter(p=>isIntro(st(p.id))).sort(az);
+    box.innerHTML=(tri.length?`<div class="chips">${tri.map(chip).join('')}</div>`:'')+(ok.length?`<button class="disc" data-act="m-showi" aria-expanded="${d._showI?'true':'false'}"><span>Въведени продукти</span><span class="disc-n">${ok.length}<span class="chev" aria-hidden="true">▾</span></span></button>${d._showI?`<div class="chips">${ok.map(chip).join('')}</div>`:''}`:'')||(PLIST.some(p=>isIntro(st(p.id)))?'':'<span class="small muted">Още няма въведени продукти. Търси, за да добавиш нов.</span>');
+    return}
   list.sort((a,b)=>order(st(a.id))-order(st(b.id))||a.n.localeCompare(b.n,'bg'));
-  box.innerHTML=list.slice(0,40).map(p=>{const s=st(p.id);return `<button class="chip" data-act="m-add" data-p="${p.id}">+ ${h(p.n)}${!s?' <span class="tag t-new">нов</span>':s==='trial'?' <span class="tag t-trial">изпитване</span>':s==='react'?' <span class="tag t-react">реакция</span>':''}</button>`}).join('')||`<span class="small muted">${q?'Няма такъв продукт – добави го от „Храни“ → „Свой продукт“.':'Още няма въведени продукти. Търси, за да добавиш нов.'}</span>`;
+  const inner=list.slice(0,40).map(chip).join('');box.innerHTML=inner&&!d._recipe?'<div class="chips">'+inner+'</div>':inner||`<span class="small muted">${q?'Няма такъв продукт – добави го от „Храни“ → „Свой продукт“.':'Още няма въведени продукти. Търси, за да добавиш нов.'}</span>`;
 }
 // Елементи от хранене → записи в менюто за деня (по един за всеки продукт или ястие)
 function toPlan(date,items,slot){
@@ -2943,7 +2953,9 @@ document.addEventListener('click',async e=>{
     case 'm-newdish':syncDraftInputs();draft.items.push({n:'',ps:[],g:'',save:false});draft._t=draft.items.length-1;renderMealSheet();break;
     case 'm-target':{syncDraftInputs();const i=+b.dataset.i;draft._t=draft._t===i?-1:i;renderMealSheet();break}
     case 'm-rmc':{syncDraftInputs();const it=draft.items[+b.dataset.i];if(it&&it.ps)it.ps.splice(+b.dataset.j,1);renderMealSheet();break}
-    case 'm-recipe':{syncDraftInputs();const r=recipes().find(x=>x.id===b.dataset.r);if(r)draft.items.push({n:r.n||'',ps:r.ps.slice(),g:'',rid:r.id});draft._t=-1;renderMealSheet();break}
+    case 'm-recipe':{syncDraftInputs();const r=recipes().find(x=>x.id===b.dataset.r);if(r)draft.items.push({n:r.n||'',ps:r.ps.slice(),g:'',rid:r.id});draft._t=-1;draft._showR=false;renderMealSheet();break}
+    case 'm-showr':syncDraftInputs();draft._showR=!draft._showR;renderMealSheet();break;
+    case 'm-showi':draft._showI=!draft._showI;renderPick();break;
     case 'combo-meal':{const ids=b.dataset.ids.split(' ').filter(i=>P[i]);const r=recipes().find(x=>comboKey(x.ps)===comboKey(ids));
       closeSheet();mealSheet(today(),null,[{n:b.dataset.n||'',ps:ids,g:'',rid:r?r.id:undefined,save:false}]);
       if(isPieces()&&draft){draft.tex='finger';renderMealSheet()}break}
