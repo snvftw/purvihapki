@@ -23,6 +23,8 @@ UI.tab='calendar';UI.calsub='diary';UI.sel=T;render();if(!els.view.innerHTML.inc
 // карта на продукта: три раздела
 productSheet('apple');let B=els['sheet-body'].innerHTML;console.log('sheet tabs',B.includes('data-act="ps-tab"'),'| intro tab',B.includes('Как да го въведеш'),'| serve hidden',!B.includes('Как да го поднесеш'));
 if(!B.includes('ps-tab')||!B.includes('Как да го въведеш'))fail('intro tab');
+// статусът („Въведен“ и т.н.) е най-горе – видим още в първия раздел, преди табовете на картата
+if(!B.includes('data-act="st"')||B.indexOf('data-v="ok"')>B.indexOf('data-act="ps-tab"'))fail('status on top');
 productSheet('apple','serve');B=els['sheet-body'].innerHTML;if(!B.includes('Как да го поднесеш'))fail('serve tab');
 productSheet('apple','hist');B=els['sheet-body'].innerHTML;if(!B.includes('Започни изпитване'))fail('hist tab');
 closeSheet();productSheet('carrot');B=els['sheet-body'].innerHTML;if(!B.includes('Съчетания'))fail('intro label for introduced');closeSheet();

@@ -2738,6 +2738,12 @@ function productSheet(id,tab){
   const head=`<div class="row">${stTag(s)}${effTag(p.e)}<span class="tag t-age">${p.a}+ м</span>${flags.map(f=>`<span class="tag ${f==='Алерген'||f==='Глутен'?'t-trial':'t-abs'}">${f}</span>`).join('')}</div>
   <div class="small muted">${CATS[p.c]}${p.g?` · група „${GROUPS[p.g]}“`:''}</div>
   ${age!=null&&p.a>age?`<div class="alert a-trial small">Обикновено се въвежда от ${p.a} месеца – след около ${p.a-age} м.</div>`:''}
+  <div class="field"><span class="label">Статус</span><div class="chips">
+    <button class="chip ${s==='trial'?'on':''}" data-act="st" data-p="${id}" data-v="trial" aria-pressed="${s==='trial'}">Започни изпитване</button>
+    <button class="chip ${s==='ok'?'on':''}" data-act="st" data-p="${id}" data-v="ok" aria-pressed="${s==='ok'}">${s==='ok'?'✓ ':''}Въведен</button>
+    <button class="chip ${s==='dislike'?'on':''}" data-act="st" data-p="${id}" data-v="dislike" aria-pressed="${s==='dislike'}">Не харесва</button>
+    <button class="chip warn ${s==='react'?'on':''}" data-act="st" data-p="${id}" data-v="react" aria-pressed="${s==='react'}">Реакция</button>
+    ${s?`<button class="chip" data-act="st" data-p="${id}" data-v="">Нулирай</button>`:''}</div></div>
   <div class="seg">${[['intro',showIntro?'Въвеждане':'Съчетания'],['serve','Поднасяне'],['hist','История']].map(x=>`<button class="${PS.tab===x[0]?'on':''}" data-act="ps-tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   let body='';
   if(PS.tab==='serve')body=`${p.prep?`<div><div class="label">Приготвяне</div><div class="small">${h(p.prep)}</div></div>`:''}${serveHtml(id)}`;
@@ -2745,12 +2751,6 @@ function productSheet(id,tab){
     const avg=o&&o.likes.length?o.likes.reduce((a,b)=>a+b,0)/o.likes.length:null;
     body=`${o?`<div class="card flat"><div class="row" style="gap:22px"><div><div class="big num" style="font-size:1.6rem">${o.n}</div><div class="tiny muted">хранения</div></div><div><div class="big num" style="font-size:1.6rem">${Math.round(o.grams)}</div><div class="tiny muted">г общо</div></div><div><div style="font-size:1.6rem;line-height:1">${avg!=null?likeFace(Math.round(avg)):'–'}</div><div class="tiny muted">оценка</div></div>${o.react?`<div><div class="big num" style="font-size:1.6rem;color:var(--berry-t)">${o.react}</div><div class="tiny muted">с реакция</div></div>`:''}</div><div class="tiny muted" style="margin-top:8px">Първо хранене: ${fmtD(o.first)} · последно: ${fmtD(o.last)}</div></div>`:'<p class="small muted" style="margin:0">Още няма записани хранения с този продукт.</p>'}
     ${showIntro?freqHtml(id):''}
-    <div class="field"><span class="label">Статус</span><div class="chips">
-    <button class="chip ${s==='trial'?'on':''}" data-act="st" data-p="${id}" data-v="trial">Започни изпитване</button>
-    <button class="chip ${s==='ok'?'on':''}" data-act="st" data-p="${id}" data-v="ok">Въведен</button>
-    <button class="chip ${s==='dislike'?'on':''}" data-act="st" data-p="${id}" data-v="dislike">Не харесва</button>
-    <button class="chip warn ${s==='react'?'on':''}" data-act="st" data-p="${id}" data-v="react">Реакция</button>
-    ${s?`<button class="chip" data-act="st" data-p="${id}" data-v="">Нулирай</button>`:''}</div></div>
     ${p.custom?`<button class="btn danger" data-act="del-custom" data-p="${id}">Изтрий моя продукт</button>`:''}`;
   } else {
     const ii=showIntro?introIdeas(id,4):{list:[]};const shown=new Set(ii.list.map(c=>comboKey(c.ids)));
