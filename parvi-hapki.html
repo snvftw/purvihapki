@@ -87,6 +87,7 @@ main{padding-block:16px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom,0p
 .t-ok{background:var(--ok-soft);color:var(--ok-t)} .t-trial{background:var(--apricot-soft);color:var(--apricot-t)}
 .t-react{background:var(--berry-soft);color:var(--berry-t)} .t-dis{background:var(--surface2);color:var(--muted)}
 .t-new{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.chip.on .tag{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit;border-color:color-mix(in srgb,currentColor 45%,transparent)}
 .t-abs{background:var(--surface2);color:var(--ink)} .t-age{background:transparent;color:var(--muted);border-color:var(--line)}
 .bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
@@ -415,7 +416,7 @@ const TEX_STAGES=[
 ];
 const NOTE_TAGS=[['teeth','Никнат зъбки'],['vaccine','Ваксина'],['sick','Настинка/температура'],['meds','Лекарство'],['travel','Пътуване'],['sleep','Лош сън'],['appetite','Слаб апетит']];
 const NOTE_NAME=Object.fromEntries(NOTE_TAGS);
-const ALLERGENS=[['milk','Мляко',['yogurt','kefir','ricotta','cheese','kashkaval','mozzarella','cowmilk','butter','strained_yogurt','sheep_yogurt','goat_yogurt','sourcream','creamcheese']],['egg','Яйце',['egg_yolk','egg','quail_egg']],['fish','Риба',['fish_white','salmon','trout','seabass','sole','mackerel','sardine','tuna','turbot','anchovy','carp']],['peanut','Фъстък',['peanut']],['nuts','Ядки',['almond','cashew','walnut','hazelnut','pistachio']],['sesame','Сусам',['tahini']],['gluten','Глутен',['semolina','pasta','bread','barley','oats','spelt','bulgur','couscous','rye']]];
+const ALLERGENS=[['milk','Мляко',['yogurt','kefir','ricotta','cheese','kashkaval','mozzarella','cowmilk','butter','strained_yogurt','sheep_yogurt','goat_yogurt','sourcream','creamcheese']],['egg','Яйце',['egg_yolk','egg','quail_egg']],['fish','Риба',['fish_white','salmon','trout','seabass','sole','mackerel','sardine','tuna','turbot','anchovy','carp']],['peanut','Фъстък',['peanut']],['nuts','Ядки',['almond','cashew','walnut','hazelnut','pistachio']],['sesame','Сусам',['tahini']],['gluten','Глутен',['semolina','wheat','pasta','bread','barley','oats','spelt','bulgur','couscous','rye']]];
 // Стандарти на СЗО за растеж (2006), 0–24 месеца по месеци: тегло „L M S“, ръст „M S“ (L=1)
 const WHO={
 f:{w:'0.3809 3.2322 0.14171|0.1714 4.1873 0.13724|0.0962 5.1282 0.13|0.0402 5.8458 0.12619|-0.005 6.4237 0.12402|-0.043 6.8985 0.12274|-0.0756 7.297 0.12204|-0.1039 7.6422 0.12178|-0.1288 7.9487 0.12181|-0.1507 8.2254 0.12199|-0.17 8.48 0.12223|-0.1872 8.7192 0.12247|-0.2024 8.9481 0.12268|-0.2158 9.1699 0.12283|-0.2278 9.387 0.12294|-0.2384 9.6008 0.12299|-0.2478 9.8124 0.12303|-0.2562 10.0226 0.12306|-0.2637 10.2315 0.12309|-0.2703 10.4393 0.12315|-0.2762 10.6464 0.12323|-0.2815 10.8534 0.12335|-0.2862 11.0608 0.1235|-0.2903 11.2688 0.12369|-0.2941 11.4775 0.1239',
@@ -494,6 +495,7 @@ const RAW=[
 ['quinoa','Киноа','grain',7,'n',2,'F','zucchini redpepper broccoli chicken','Изплакни добре, свари 15 мин.'],
 ['oats','Овесена каша','grain',6,'r',2,'FG','pear plum banana apple prune blueberry cinnamon strawberry tahini peanut','Фини овесени ядки, сварени с вода. Може да има следи от глутен.'],
 ['semolina','Грис','grain',7,'z',2,'G','apple pear','Съдържа глутен. Свари с вода или кърма.'],
+['wheat','Пшенично брашно','grain',6,'n',2,'G','carrot potato chicken','В малко количество – за сгъстяване на супи и сосове. Съдържа глутен.'],
 ['amaranth','Амарант','grain',7,'n',2,'F','apple pumpkin','Свари добре, пасирай.'],
 ['pasta','Паста (ситна)','grain',9,'n',2,'G','tomato beef zucchini','Сварена меко. Съдържа глутен.'],
 ['bread','Хляб (пълнозърнест)','grain',9,'n',2,'G','avocado egg','Меко парче без кора, нискосолен.'],
@@ -638,7 +640,7 @@ seed:{r:1,s:['Фино смлени и разбъркани в каша или �
 herb:{r:0,s:['Ситно нарязани и сготвени в пюрето – щипка за вкус.','Ситно нарязани в ястията.','Като за семейството, без сол.'],h:'Нисък риск. Едрите стъбла и твърдите листа – махни ги или нарежи ситно.'},
 spice:{r:0,s:['Щипка при готвене.','Щипка при готвене.','Като за семейството, без сол и люто.'],h:'Нисък риск. Без люти подправки и солени смеси.'}
 };
-const SERVE_OF='root:carrot parsnip sweetpotato beet celeryroot kohlrabi turnip pumpkin fennel|soft:zucchini pattypan potato eggplant avocado cucumber tomato tofu|florets:broccoli cauliflower brussels|stick:greenbeans asparagus okra|pepper:redpepper greenpepper|leafy:spinach chard kale nettle cabbage lettuce leek|round:peas corn chickpea whitebean redbean mung grape|softfruit:banana peach nectarine apricot plum mango papaya melon watermelon kiwi fig persimmon pear|hard:apple quince|berry:strawberry raspberry blackberry mulberry blackcurrant aronia blueberry cherry sourcherry|citrus:orange pomegranate pineapple|dried:prune driedapricot date raisin|meat:chicken turkey rabbit beef lamb pork duck goat chicken_thigh|liver:liver beef_liver|fish:fish_white salmon trout seabass sole mackerel sardine tuna|egg:egg_yolk egg quail_egg|dairy:yogurt kefir ricotta cowmilk|cheese:cheese kashkaval mozzarella|fat:butter oliveoil coconut|grain:rice_cereal rice polenta millet buckwheat quinoa oats semolina amaranth barley spelt bulgur couscous|pasta:pasta|bread:bread ricecake|lentil:lentil_red lentil_green|nutbutter:peanut almond tahini cashew hazelnut pistachio sunflower|seed:walnut flax pumpkinseed chia|herb:parsley dill mint thyme basil savory oregano lovage rosemary garlic onion|spice:cinnamon paprika cumin ginger turmeric vanilla bayleaf lemon'+
+const SERVE_OF='root:carrot parsnip sweetpotato beet celeryroot kohlrabi turnip pumpkin fennel|soft:zucchini pattypan potato eggplant avocado cucumber tomato tofu|florets:broccoli cauliflower brussels|stick:greenbeans asparagus okra|pepper:redpepper greenpepper|leafy:spinach chard kale nettle cabbage lettuce leek|round:peas corn chickpea whitebean redbean mung grape|softfruit:banana peach nectarine apricot plum mango papaya melon watermelon kiwi fig persimmon pear|hard:apple quince|berry:strawberry raspberry blackberry mulberry blackcurrant aronia blueberry cherry sourcherry|citrus:orange pomegranate pineapple|dried:prune driedapricot date raisin|meat:chicken turkey rabbit beef lamb pork duck goat chicken_thigh|liver:liver beef_liver|fish:fish_white salmon trout seabass sole mackerel sardine tuna|egg:egg_yolk egg quail_egg|dairy:yogurt kefir ricotta cowmilk|cheese:cheese kashkaval mozzarella|fat:butter oliveoil coconut|grain:rice_cereal rice polenta millet buckwheat quinoa oats semolina wheat amaranth barley spelt bulgur couscous|pasta:pasta|bread:bread ricecake|lentil:lentil_red lentil_green|nutbutter:peanut almond tahini cashew hazelnut pistachio sunflower|seed:walnut flax pumpkinseed chia|herb:parsley dill mint thyme basil savory oregano lovage rosemary garlic onion|spice:cinnamon paprika cumin ginger turmeric vanilla bayleaf lemon'+
 '|root:parsleyroot|soft:mushroom|leafy:rocket sorrel|stick:celerystalk|berry:redcurrant cherryplum|dried:driedfig rosehip|meat:turkey_thigh|fish:turbot anchovy shrimp carp|dairy:strained_yogurt sheep_yogurt goat_yogurt creamcheese|fat:sourcream|bread:rye|pasta:rice_noodles|round:blackbean|lentil:splitpea yellowlentil chestnut|seed:hemp|herb:coriander greenonion|spice:nutmeg blackpepper';
 const SERVE_X={
 pumpkin:{r:0,h:'Сготвената тиква е мека и с нисък риск. Суровата е твърда.'},
@@ -2592,7 +2594,8 @@ function renderMealSheet(){
   <div class="field"><span class="label">Консистенция</span><div class="chips">${TEX.map(x=>`<button class="chip ${d.tex===x[0]?'on':''}" data-act="m-tex" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${(()=>{const ts=texStage();return ts?`<span class="tiny muted">За възрастта: ${ts.tex.map(x=>TEX_NAME[x].toLowerCase()).join(', ')}.</span>`:''})()}</div></div>`:''}
   <div class="field"><span class="label">Какво яде и колко грама</span>
     <div class="stack" style="gap:8px" id="m-items">${itemsHtml(d)}</div>
-    <div class="row"><button class="btn sm soft" data-act="m-newdish">+ ${isPieces()?'Ястие':'Пюре'} от няколко продукта</button>${d._t>=0?`<button class="btn sm" data-act="m-target" data-i="-1">Готово с ${isPieces()?'ястието':'пюрето'}</button>`:''}</div>
+    <div class="row"><button class="btn sm soft" data-act="m-newdish">+ ${isPieces()?'Ястие':'Пюре'} от няколко продукта</button>${d._t>=0?`<button class="btn sm" data-act="m-target" data-i="-1">Готово с ${isPieces()?'ястието':'пюрето'}</button>`:''}${d._paste?'':'<button class="btn sm soft" data-act="m-paste">+ От меню или етикет</button>'}</div>
+    ${pasteHtml(d)}
     ${rs.length?`<button class="disc" data-act="m-showr" aria-expanded="${d._showR?'true':'false'}"><span>Моите пюрета</span><span class="disc-n">${rs.length}<span class="chev" aria-hidden="true">▾</span></span></button>${d._showR?`<div class="chips">${rs.map(r=>`<button class="chip" data-act="m-recipe" data-r="${r.id}">+ ${h(recipeName(r))}</button>`).join('')}</div>`:''}`:''}
     ${newSel.length&&trials.length?`<div class="alert a-trial small">Тече изпитване на ${trials.map(t=>h(t.p.n)).join(', ')} (ден ${trials[0].day}/3). Ако добавиш и ${h(newSel.join(', '))}, при реакция няма да знаеш от кое е.</div>`:''}
     ${newSel.length>1?`<div class="alert a-trial small">Добавяш ${newSel.length} нови продукта наведнъж. Препоръчва се по един нов продукт на 2–3 дни.</div>`:''}
@@ -2616,7 +2619,7 @@ function renderMealSheet(){
 function syncDraftInputs(){
   if(!draft)return;const g=id=>{const e=document.getElementById(id);return e?e.value:null};
   const dt=g('m-date');if(dt)draft._date=dt;const tm=g('m-time');if(tm!=null)draft.time=tm;
-  const rn=g('m-rnote');if(rn!=null)draft.rnote=rn;const nt=g('m-note');if(nt!=null)draft.note=nt;
+  const rn=g('m-rnote');if(rn!=null)draft.rnote=rn;const pt=g('m-paste');if(pt!=null)draft._ptext=pt;const nt=g('m-note');if(nt!=null)draft.note=nt;
 }
 function renderPick(){
   const d=draft;const box=$('#m-pick');if(!box)return;const q=d._q.trim().toLowerCase();
@@ -2632,6 +2635,93 @@ function renderPick(){
     return}
   list.sort((a,b)=>order(st(a.id))-order(st(b.id))||a.n.localeCompare(b.n,'bg'));
   const inner=list.slice(0,40).map(chip).join('');box.innerHTML=inner&&!d._recipe?'<div class="chips">'+inner+'</div>':inner||`<span class="small muted">${q?'Няма такъв продукт – добави го от „Храни“ → „Свой продукт“.':'Още няма въведени продукти. Търси, за да добавиш нов.'}</span>`;
+}
+/* ---------- Продукти от текст: меню на кухнята или етикет (само на телефона) ---------- */
+// Допълнителни имена и форми, които не се получават от името на продукта
+const FP_ALIAS={wheat:['пш','пшениц','пшенич','брашн','бисквит','бишкот','сухар','пандишпан'],semolina:['пш грис','пшенич грис'],rice:['ориз брашн'],rye:['ръжен','ръжен брашн'],buckwheat:['елдов брашн'],spelt:['спелт','лимецов брашн'],yogurt:['кис мляк'],leek:['праз лук'],coconut:['кокосов масл'],redpepper:['паприкаш','печен чушк','чушк печен'],celerystalk:['селър'],lovage:['девисил'],sweetpotato:['батат','сладк картоф'],spinach:['спанач'],greenbeans:['фасул','зелен фасул'],mushroom:['гъб','печурк'],chicken:['пиле'],turkey:['пуйк'],rabbit:['заек'],beef:['говежд','теле','тел мес','тел кайм'],lamb:['агне'],duck:['патиц'],fish_white:['хек','треск'],egg:['яйц'],egg_yolk:['жълтък','жълтъц'],cowmilk:['мляк'],cheese:['сирен'],butter:['масл'],pasta:['макарон','фиде','спагет','пш фиде','пшенич фиде'],polenta:['качамак','царевич грис','царевич брашн'],oats:['овес','овесен брашн'],peanut:['фъстък'],almond:['бадем'],tahini:['сусам'],hazelnut:['лешник'],lemon:['лимон'],garlic:['чесн'],dill:['копр']};
+// Общи думи с няколко възможни продукта – питаме кой е
+const FP_AMB={'лещ':['lentil_red','lentil_green','yellowlentil'],'боб':['whitebean','redbean','blackbean'],'риб':['fish_white','salmon','trout','seabass','carp'],'чушк':['redpepper','greenpepper'],'дроб':['liver','beef_liver'],'сом':['fish_white','carp','trout'],'пипер':['paprika','blackpepper'],'тахан':['tahini','almond','hazelnut','sunflower']};
+const FP_NULL=['брашн от','бисквит от','юфк от','царевич нишест'];
+const FP_END=new Set(['','а','я','о','е','и','у','ът','ят','та','то','те','ата','ята','ото','ето','ите','ия','ии','ията','ен','ена','ено','ени','ни','на','но','ов','ова','ово','ови','ев','ева','ево','еви','ки','ка','ко','че','чета']);
+const FP_VEND=new Set(['','та','то','те','ят']);
+const FP_STOP=new Set(['просто','празни','празно','празна','празен','кино','лукс']);
+const FP_SKIP=new Set('нишесте олио кафява тръстикова сладко конфитюр компот юфка семена печени кал ккал гр кг мл бр пасирано пасирана пасиран непасирано непасирана непасиран бял бяла бяло екстра върджин блат просто мус кюфтета кюфтенца топчета кайма корен стрък пюре супа крем каша месо вода сол захар мед сос бульон чорба яхния гювеч варен варено варена варени печен печено печени задушен задушено пара фурна съставки състав витамин витамини обяд закуска вечеря следобедна подкрепа меню понеделник вторник сряда четвъртък петък събота неделя порция малко ситно нарязан нарязано нарязани смлян смляно смлени гарнитура ястие пресен прясно прясна пресни домашно домашна'.split(' '));
+const fpStem=w=>{const x=w.replace(/[аяоеиуъю]$/,'');return x.length>=4?x:w};
+// кратките думи, завършващи на гласна (зеле, леща, диня), приемат само член: „зелето“, но не и „зелена“
+const fpHit=(t,x,v)=>t.startsWith(x)&&(v?FP_VEND:FP_END).has(t.slice(x.length));
+function fpKeys(){
+  // v[j] – думата е цяла, кратка и на гласна (зеле, леща, пиле): приема само член
+  const vo=w=>w.length<=4&&/[аяоеиуъю]$/.test(w);
+  const K=[];const add=(ws,id,v)=>{if(!ws.length||(id&&!P[id]))return;const k=ws.join(' ');const ex=K.find(x=>x.k===k);if(ex){if(id&&!ex.ids.includes(id))ex.ids.push(id)}else K.push({k,w:ws,v:v||ws.map(vo),ids:id?[id]:[]})};
+  PLIST.forEach(p=>{
+    p.n.toLowerCase().replace(/\([^)]*\)/g,' ').split('/').forEach(part=>{if(part.trim()==='салата')return;const ws=part.match(/[а-яѝ]+/g)||[];add(ws.map(fpStem),p.id,ws.map(w=>fpStem(w)===w&&vo(w)))});
+    (FP_ALIAS[p.id]||[]).forEach(a=>add(a.split(' '),p.id));
+  });
+  Object.keys(FP_AMB).forEach(a=>FP_AMB[a].forEach(id=>add([a],id)));
+  FP_NULL.forEach(a=>add(a.split(' '),null));
+  return K;
+}
+// Текст → {ps: разпознати продукти, amb: думи с няколко възможни продукта, miss: неразпознати части, warn, name}
+function foodParse(text){
+  const raw=String(text||'').replace(/\]\([^)]*\)/g,']').replace(/https?:\/\/\S+/g,' ').replace(/[[\]]/g,'');
+  // хранителната таблица на етикета (там винаги пише „сол“ и „захари“) не ни трябва
+  const low=raw.toLowerCase().split(/хранителн[аи] стойност|енергийна стойност|средни стойности/)[0];
+  const toks=[];const re=/[а-яѝ]+/g;let m;while((m=re.exec(low)))toks.push({t:m[0],i:m.index,e:m.index+m[0].length,n:toks.length});
+  const K=fpKeys();const ps=[],amb=[],used=new Set();
+  for(let i=0;i<toks.length;){
+    if(FP_STOP.has(toks[i].t)){i++;continue}
+    let best=null;
+    K.forEach(k=>{if(i+k.w.length>toks.length)return;for(let j=0;j<k.w.length;j++)if(!fpHit(toks[i+j].t,k.w[j],k.v[j]))return;
+      if(!best||k.w.length>best.w.length||(k.w.length===best.w.length&&k.k.length>best.k.length))best=k});
+    if(!best){i++;continue}
+    for(let j=0;j<best.w.length;j++)used.add(i+j);
+    const w=toks.slice(i,i+best.w.length).map(x=>x.t).join(' ');
+    if(!best.ids.length){}// само се пропуска
+    else if(best.ids.length===1){if(!ps.includes(best.ids[0]))ps.push(best.ids[0])}
+    else if(!amb.some(a=>a.ids.join()===best.ids.join()))amb.push({w,ids:best.ids.slice()});
+    i+=best.w.length;
+  }
+  // части без разпознат продукт (между запетаи, „и“, „с“, „от“…)
+  const SEP=/[,;.\n•:()\/+%\d*]+|\s[-–]\s|\s(?:и|или|с|със|от|на|в|за)\s/g;const segs=[];let last=0;
+  while((m=SEP.exec(low))){segs.push([last,m.index]);last=m.index+m[0].length}segs.push([last,low.length]);
+  const miss=[];segs.forEach(([a,b])=>{const tk=toks.filter(x=>x.i>=a&&x.e<=b);if(!tk.length||tk.some(x=>used.has(x.n)))return;
+    const ws=tk.map(x=>x.t).filter(x=>x.length>2&&!FP_SKIP.has(x));if(!ws.length||ws.length>3)return;const v=ws.join(' ');if(!miss.includes(v))miss.push(v)});
+  const tw=new Set(toks.map(x=>x.t));const warn=[];
+  if(tw.has('сол')||tw.has('солта'))warn.push('сол');
+  if(['захар','захарта','захароза','глюкоза','фруктоза','декстроза','подсладител','подсладители','сироп','конфитюр','сладко'].some(x=>tw.has(x)))warn.push('захар');
+  const honey=['мед','меда','медът'].some(x=>tw.has(x));
+  let first=(raw.split('\n').map(x=>x.trim()).find(Boolean)||'').replace(/^\d+[.)]\s*/,'').replace(/\s*\d[\d.,]*\s*(гр|г|кг|мл|кал|ккал)(?![а-я]).*$/i,'').replace(/[.:;,\s]+$/,'');
+  if(first&&first===first.toUpperCase())first=first.toLowerCase();
+  const name=/съставки|състав:/i.test(raw)||(first.match(/,/g)||[]).length>1||first.length>48||first.split(/\s+/).length>7?'':first.charAt(0).toUpperCase()+first.slice(1);
+  // „пасирано“ / „непасирано“ в името от кухнята → консистенция
+  const tex=/непасиран/i.test(raw)?'lumpy':/пасиран/i.test(raw)?'smooth':'';
+  return {ps,amb:amb.filter(a=>!a.ids.some(id=>ps.includes(id))),miss:miss.slice(0,6),warn,honey,name,tex};
+}
+function pasteParse(){const d=draft;const r=foodParse(d._ptext||'');r.on=r.ps.slice();d._found=r}
+function pasteAdd(){
+  const d=draft,f=d._found;if(!f)return false;const ps=f.ps.filter(p=>f.on.includes(p));if(!ps.length)return false;
+  if(ps.length===1)d.items.push({p:ps[0],g:''});else d.items.push({n:f.name||'',ps,g:'',save:false});
+  if(f.tex)d.tex=f.tex;
+  d._t=-1;d._paste=false;d._found=null;d._ptext='';return ps.length;
+}
+function pasteHtml(d){
+  if(!d._paste)return '';const f=d._found;
+  const tg=p=>{const s=st(p);return !s&&P[p]&&P[p].c==='herb'?'':!s?' <span class="tag t-new">нов</span>':s==='trial'?' <span class="tag t-trial">изпитване</span>':s==='react'?' <span class="tag t-react">реакция</span>':''};
+  const dish=isPieces()?'ястие':'пюре';
+  return `<div class="card flat stack" style="gap:10px">
+    <label class="label" for="m-paste">Меню от кухнята или етикет</label>
+    <textarea class="input" id="m-paste" rows="3" placeholder="напр. Пюре от тиквички, картофи и пилешко месо">${h(d._ptext||'')}</textarea>
+    <div class="tiny muted">Копирай менюто от сайта на кухнята и го постави тук. За етикет: на iPhone докосни полето и избери „Сканиране на текст“, на Android снимай с Google Lens и копирай текста. Текстът остава на телефона.</div>
+    <div class="row"><button class="btn sm primary" data-act="m-parse">Разпознай</button><button class="btn sm" data-act="m-paste">Затвори</button></div>
+    ${f?`${f.ps.length||f.amb.length?'':'<div class="small muted">Не открих познати продукти. Провери текста или ги потърси отдолу.</div>'}
+    ${f.ps.length?`<div class="tiny muted">Открих – докосни, за да махнеш:</div><div class="chips">${f.ps.map(p=>{const on=f.on.includes(p);return `<button class="chip ${on?'on':''}" data-act="m-ptog" data-p="${p}" aria-pressed="${on}">${on?'✓ ':''}${h(pName(p))}${tg(p)}</button>`}).join('')}</div>`:''}
+    ${f.amb.map((a,i)=>`<div class="tiny muted">„${h(a.w)}“ – кое?</div><div class="chips">${a.ids.map(p=>`<button class="chip" data-act="m-pamb" data-i="${i}" data-p="${p}">+ ${h(pName(p))}${tg(p)}</button>`).join('')}</div>`).join('')}
+    ${f.tex?`<div class="tiny muted">Консистенция: ${h(TEX_NAME[f.tex].toLowerCase())} (от името на ястието).</div>`:''}
+    ${f.miss.length?`<div class="tiny muted">Не разпознах: ${h(f.miss.join(', '))}. Потърси ги отдолу или ги добави като свой продукт в „Храни“.</div>`:''}
+    ${f.warn.length?`<div class="alert a-trial small">В текста има ${f.warn.join(' и ')}. Храната на бебето се приготвя без добавена сол и захар.</div>`:''}
+    ${f.honey&&(ageM()==null||ageM()<12)?'<div class="alert a-react small">В текста има мед. Мед не се дава преди 12 месеца.</div>':''}
+    ${f.on.length?`<button class="btn primary" data-act="m-padd">${f.on.length>1?`Добави като ${dish} (${f.on.length} продукта)`:'Добави '+h(pName(f.on[0]))}</button>`:''}`:''}
+  </div>`;
 }
 // Елементи от хранене → записи в менюто за деня (по един за всеки продукт или ястие)
 function toPlan(date,items,slot){
@@ -2954,6 +3044,11 @@ document.addEventListener('click',async e=>{
     case 'm-target':{syncDraftInputs();const i=+b.dataset.i;draft._t=draft._t===i?-1:i;renderMealSheet();break}
     case 'm-rmc':{syncDraftInputs();const it=draft.items[+b.dataset.i];if(it&&it.ps)it.ps.splice(+b.dataset.j,1);renderMealSheet();break}
     case 'm-recipe':{syncDraftInputs();const r=recipes().find(x=>x.id===b.dataset.r);if(r)draft.items.push({n:r.n||'',ps:r.ps.slice(),g:'',rid:r.id});draft._t=-1;draft._showR=false;renderMealSheet();break}
+    case 'm-paste':syncDraftInputs();draft._paste=!draft._paste;draft._found=null;renderMealSheet();if(draft._paste){const t=$('#m-paste');if(t)t.focus()}break;
+    case 'm-parse':syncDraftInputs();pasteParse();renderMealSheet();break;
+    case 'm-ptog':{const f=draft._found,p=b.dataset.p;if(f){f.on=f.on.includes(p)?f.on.filter(x=>x!==p):[...f.on,p]}renderMealSheet();break}
+    case 'm-pamb':{const f=draft._found,i=+b.dataset.i,p=b.dataset.p;if(f&&f.amb[i]){f.amb.splice(i,1);if(!f.ps.includes(p))f.ps.push(p);if(!f.on.includes(p))f.on.push(p)}renderMealSheet();break}
+    case 'm-padd':{syncDraftInputs();const n=pasteAdd();renderMealSheet();if(n)toast(n>1?`Добавих ${isPieces()?'ястие':'пюре'} с ${n} продукта – провери грамовете`:'Добавих продукта');break}
     case 'm-showr':syncDraftInputs();draft._showR=!draft._showR;renderMealSheet();break;
     case 'm-showi':draft._showI=!draft._showI;renderPick();break;
     case 'combo-meal':{const ids=b.dataset.ids.split(' ').filter(i=>P[i]);const r=recipes().find(x=>comboKey(x.ps)===comboKey(ids));
@@ -3057,6 +3152,7 @@ document.addEventListener('input',e=>{
   if(t.id==='p-search'){UI.q=t.value;const pos=t.selectionStart;render();const n=$('#p-search');n.focus();try{n.setSelectionRange(pos,pos)}catch(err){}return}
   if(t.id==='c-search'){UI.cq=t.value;const pos=t.selectionStart;render();const n=$('#c-search');n.focus();try{n.setSelectionRange(pos,pos)}catch(err){}return}
   if(t.id==='m-q'&&draft){draft._q=t.value;renderPick();return}
+  if(t.id==='m-paste'&&draft){draft._ptext=t.value;return}
   if(t.dataset.gi!=null&&draft){draft.items[+t.dataset.gi].g=t.value;return}
   if(t.dataset.dn!=null&&draft){draft.items[+t.dataset.dn].n=t.value;return}
   if(t.dataset.act==='time'){S.profile.times=S.profile.times||{};S.profile.times[t.dataset.k]=t.value;const a=t.parentElement.querySelector('a');const k=t.dataset.k;const n=t.parentElement.querySelector('span').textContent;a.href=remLink(k,n,t.value)}

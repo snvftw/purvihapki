@@ -11,9 +11,9 @@ const fail=m=>{console.log('FAIL',m);process.exitCode=1};
 eval(src+`
 ;(function(){
 const T=today();
-// 1) продукти: 180, всеки с поднасяне; новите алергени са в групите
+// 1) продукти: 181, всеки с поднасяне; новите алергени са в групите
 console.log('products',RAW.length,'combos',COMBOS.length,'articles',ARTICLES.length);
-if(RAW.length!==180)fail('products '+RAW.length);
+if(RAW.length!==181)fail('products '+RAW.length);
 ['sheep_yogurt','creamcheese'].forEach(x=>{if(!ALLERGENS[0][2].includes(x))fail('milk '+x)});
 if(!ALLERGENS.find(a=>a[0]==='gluten')[2].includes('rye'))fail('gluten rye');
 // 2) азбучен ред в списъка по категории
