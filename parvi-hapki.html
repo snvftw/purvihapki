@@ -293,6 +293,72 @@ ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .art sup{font-size:.7em;color:var(--muted);font-weight:700}
 .src ol{margin:6px 0 0;padding-left:20px;font-size:var(--fs-cap);color:var(--muted);display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
 .src a{color:var(--leaf-t);font-weight:700}
+/* ── Стъкло в стила на iPhone: полупрозрачни повърхности с размазване, плаваща лента с табове, капсули.
+   Основата (цветове, шрифт, бутони) е shadcn по-горе – тук са само прозрачностите, заобляния и фонът.
+   Без размазване или при „Намаляване на прозрачността“ повърхностите стават плътни (най-долу). */
+:root{
+  --bg:#F2F2F7; --surface:rgba(255,255,255,.72); --surface2:rgba(120,120,128,.12); --line:rgba(60,60,67,.14);
+  --glass:rgba(255,255,255,.58); --glass-bar:rgba(249,249,251,.72); --glass-rim:rgba(255,255,255,.7);
+  --glass-blur:saturate(180%) blur(22px);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(17,24,39,.06);
+  --thumb:#FFFFFF; --sheet:rgba(246,246,248,.84); --radius:18px;
+  --blob1:rgba(240,163,94,.30); --blob2:rgba(45,122,85,.20); --blob3:rgba(99,132,255,.16);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --surface:rgba(255,255,255,.07); --surface2:rgba(118,118,128,.24); --line:rgba(255,255,255,.10);
+  --glass:rgba(28,28,30,.55); --glass-bar:rgba(20,20,22,.72); --glass-rim:rgba(255,255,255,.08);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.35);
+  --thumb:rgba(120,120,128,.55); --sheet:rgba(22,22,24,.86);
+  --blob1:rgba(240,163,94,.16); --blob2:rgba(45,160,100,.14); --blob3:rgba(99,132,255,.18)}}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:rgba(255,255,255,.07); --surface2:rgba(118,118,128,.24); --line:rgba(255,255,255,.10);
+  --glass:rgba(28,28,30,.55); --glass-bar:rgba(20,20,22,.72); --glass-rim:rgba(255,255,255,.08);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.35);
+  --thumb:rgba(120,120,128,.55); --sheet:rgba(22,22,24,.86);
+  --blob1:rgba(240,163,94,.16); --blob2:rgba(45,160,100,.14); --blob3:rgba(99,132,255,.18)}
+/* фон с меки цветни петна (кайсия, зелено, синьо), за да се вижда стъклото */
+body{background-color:var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(65% 45% at 0% 0%,var(--blob1),transparent 70%),
+  radial-gradient(55% 40% at 100% 45%,var(--blob2),transparent 70%),
+  radial-gradient(65% 45% at 15% 100%,var(--blob3),transparent 70%)}
+/* стъклени повърхности */
+.card,.alert,.update-bar,details.more-alerts summary{background:var(--glass);border-color:var(--glass-rim);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.card{border-radius:22px}
+.card.flat{-webkit-backdrop-filter:none;backdrop-filter:none}
+.alert{border-radius:18px}
+.alert.a-trial{background:color-mix(in srgb,var(--apricot-soft) 80%,transparent)} .alert.a-react{background:color-mix(in srgb,var(--berry-soft) 80%,transparent)} .alert.a-ok{background:color-mix(in srgb,var(--ok-soft) 80%,transparent)}
+.top,body::before,.pbar,.sheet-body>.btns:last-child{background:var(--glass-bar);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+/* плаваща лента с табове – капсула, избраният таб е с мек фон */
+.tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:0 6px;border:1px solid var(--glass-rim);border-radius:32px;background:var(--glass-bar);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.tabs button{border-radius:26px;margin:6px 0}
+.tabs button.on{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.fab-wrap{bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom,0px))}
+.fab{border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.fab.sec{background:var(--glass-bar);border:1px solid var(--glass-rim);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+#toast{background:var(--glass-bar);border-color:var(--glass-rim);border-radius:20px;bottom:calc(var(--nav-h) + 26px + env(safe-area-inset-bottom,0px));-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+body.has-fab #toast{bottom:calc(var(--nav-h) + 90px + env(safe-area-inset-bottom,0px))}
+/* долен прозорец */
+#sheet{background:rgba(0,0,0,.3)}
+.sheet-panel{background:var(--sheet);border-top:1px solid var(--glass-rim);border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.14);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+/* капсули и по-големи заобляния */
+.btn,.btn.sm,.chip,.chip-select,.tag,.ing,.x,details.more-alerts summary{border-radius:999px}
+.input{border-radius:12px} textarea.input{border-radius:14px}
+.seg{border-radius:20px;padding:3px} .seg button{border-radius:17px}
+.seg button.on{background:var(--thumb);box-shadow:0 1px 3px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04)}
+.sv,.cat-btn,.sel-item,.thumb,.grp{border-radius:12px}
+.when-row,.likes button{border-radius:14px}
+.kid-row,.dly,.dish{border-radius:16px}
+.cday{border-radius:10px}
+/* плътни повърхности, ако няма размазване или е включено „Намаляване на прозрачността“ */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  :root{--glass:#FFFFFF;--glass-bar:#F9F9FB;--sheet:#F2F2F7}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:#1C1C1E;--glass-bar:#141416;--sheet:#161618}}
+  :root[data-theme="dark"]{--glass:#1C1C1E;--glass-bar:#141416;--sheet:#161618}}
+@media (prefers-reduced-transparency:reduce){
+  :root{--glass:#FFFFFF;--glass-bar:#F9F9FB;--sheet:#F2F2F7}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:#1C1C1E;--glass-bar:#141416;--sheet:#161618}}
+  :root[data-theme="dark"]{--glass:#1C1C1E;--glass-bar:#141416;--sheet:#161618}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
