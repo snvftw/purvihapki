@@ -401,6 +401,14 @@ const STOOL_C=[['hard','Твърдо/топчета'],['normal','Нормалн�
 const STOOL_COL=[['yellow','Жълто'],['brown','Кафяво'],['green','Зелено'],['orange','Оранжево'],['red','Червено/с кръв',1],['black','Черно',1],['white','Бяло/сиво',1]];
 const TEX=[['smooth','Гладко пюре'],['mashed','Намачкано'],['lumpy','С бучки'],['finger','На парченца'],['family','Семейна храна']];
 const TEX_NAME=Object.fromEntries(TEX);
+// Текстурата по възраст (СЗО – модел. глава 2009; ESPGHAN 2017; NHS). Етапът е по навършени месеци.
+const TEX_STAGES=[
+ {k:'t6',m:6,t:'гъсто пюре и намачкано',tex:['smooth','mashed'],s:'Гъсто пюре, което стои на лъжицата, и храна, намачкана с вилица. Меки бучки може да опитваш още от 6–7 месеца.'},
+ {k:'t7',m:7,t:'намачкано, с меки бучки',tex:['mashed','lumpy'],s:'Мачкай с вилица вместо да пасираш. Меките бучки учат бебето да дъвче.'},
+ {k:'t8',m:8,t:'парченца, които хваща само',tex:['lumpy','finger'],s:'Към 8 месеца повечето бебета могат да ядат и меки парченца, които хващат сами – варен морков, банан, авокадо.'},
+ {k:'t9',m:9,t:'ситно нарязана семейна храна',tex:['lumpy','finger','family'],s:'От 9 месеца повечето бебета се хранят сами и ядат семейна храна, нарязана на малки хапки. Храната с бучки – най-късно до 8–10 месеца.'},
+ {k:'t12',m:12,t:'храна като на семейството',tex:['family','finger'],s:'Към 12 месеца повечето деца ядат същото като семейството – в малки порции, нарязано на малки парчета и без сол.'}
+];
 const NOTE_TAGS=[['teeth','Никнат зъбки'],['vaccine','Ваксина'],['sick','Настинка/температура'],['meds','Лекарство'],['travel','Пътуване'],['sleep','Лош сън'],['appetite','Слаб апетит']];
 const NOTE_NAME=Object.fromEntries(NOTE_TAGS);
 const ALLERGENS=[['milk','Мляко',['yogurt','kefir','ricotta','cheese','kashkaval','mozzarella','cowmilk','butter','strained_yogurt','sheep_yogurt','goat_yogurt','sourcream','creamcheese']],['egg','Яйце',['egg_yolk','egg','quail_egg']],['fish','Риба',['fish_white','salmon','trout','seabass','sole','mackerel','sardine','tuna','turbot','anchovy','carp']],['peanut','Фъстък',['peanut']],['nuts','Ядки',['almond','cashew','walnut','hazelnut','pistachio']],['sesame','Сусам',['tahini']],['gluten','Глутен',['semolina','pasta','bread','barley','oats','spelt','bulgur','couscous','rye']]];
@@ -982,9 +990,10 @@ body:`<p>СЗО съветва захранването да започне на
 <li>9–23 месеца: 3–4 хранения на ден и 1–2 междинни закуски, ако бебето иска<sup>[2]</sup>.</li></ul>
 <p>Започни с малки количества и увеличавай постепенно<sup>[2]</sup>.</p>
 <h3>Консистенция</h3>
-<ul><li>От 6 месеца – пюрета, намачкани и полутвърди храни.</li>
-<li>Към 8 месеца повечето бебета могат да ядат и парченца, които хващат сами.</li>
-<li>Към 12 месеца повечето деца ядат същите храни като семейството<sup>[3]</sup>.</li></ul>
+<ul><li>От 6 месеца – пюрета, намачкани и полутвърди храни<sup>[3]</sup>.</li>
+<li>Към 8 месеца повечето бебета могат да ядат и парченца, които хващат сами<sup>[3]</sup>.</li>
+<li>Към 12 месеца повечето деца ядат същите храни като семейството<sup>[3]</sup>.</li>
+<li>Подробно по месеци – в статията „Текстурите по месеци“.</li></ul>
 <h3>Какво да има в чинията</h3>
 <ul><li>Всеки ден храни от животински произход: месо, риба или яйца<sup>[1]</sup>.</li>
 <li>Всеки ден плодове и зеленчуци<sup>[1]</sup>.</li>
@@ -997,8 +1006,38 @@ body:`<p>СЗО съветва захранването да започне на
 <p>„Малки хапки“ следва насоките на СЗО, но не е свързано със СЗО.</p>`,
 src:[['WHO. WHO Guideline for complementary feeding of infants and young children 6–23 months of age. World Health Organization, 2023.','https://www.who.int/publications/i/item/9789240081864'],
 ['WHO. Infant and young child feeding (fact sheet). World Health Organization, 2026.','https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'],
-['WHO. Complementary feeding (health topic). World Health Organization, прегледано 2026.','https://www.who.int/health-topics/complementary-feeding'],
+['WHO. Infant and young child feeding: model chapter for textbooks. Session 3: Complementary feeding. World Health Organization, 2009.','https://www.ncbi.nlm.nih.gov/books/NBK148957/'],
 ['WHO, UNICEF. Indicators for assessing infant and young child feeding practices: definitions and measurement methods. World Health Organization, 2021.','https://www.who.int/publications/i/item/9789240018389']]},
+
+{k:'texture',t:'Текстурите по месеци – от пюре до семейна храна',
+sum:['От 6 месеца: гъсто пюре, което стои на лъжицата, и намачкана храна.',
+'Към 8 месеца повечето бебета ядат и меки парченца, които хващат сами.',
+'Храната с бучки – най-късно до 8–10 месеца; по-късното ѝ въвеждане е свързано с повече трудности с храненето.',
+'Към 12 месеца – храна като на семейството, нарязана на малки парчета и без сол.'],
+body:`<p>Храната на бебето се сгъстява постепенно – според възрастта и уменията му<sup>[1]</sup>. Всяко бебе има свое темпо, но е добре да не се стои дълго на гладки пюрета<sup>[2]</sup>.</p>
+<h3>По месеци</h3>
+<ul><li><b>6 месеца</b> – пюрирана, намачкана и полутвърда храна<sup>[1]</sup>. Тя трябва да е достатъчно гъста, за да стои на лъжицата и да не се стича<sup>[1]</sup>. Меки бучки може да опитваш още от 6–7 месеца<sup>[4]</sup>.</li>
+<li><b>7–8 месеца</b> – повече намачкана храна с бучки и храна за хващане<sup>[5]</sup>. Към 8 месеца повечето бебета могат да ядат и парченца, които хващат сами<sup>[1]</sup>.</li>
+<li><b>9–11 месеца</b> – повечето бебета вече се хранят сами и ядат семейна храна, нарязана на малки хапки<sup>[2]</sup>. Предлагай по-големи меки парчета и повече храна за хващане<sup>[6]</sup>.</li>
+<li><b>12 месеца</b> – повечето деца ядат същите храни като семейството<sup>[1]</sup>, в по-малки порции и нарязани на малки парчета<sup>[7]</sup>.</li></ul>
+<h3>Защо бучките не бива да се отлагат</h3>
+<p>ESPGHAN съветва да не се стои дълго на пюрета: бебето трябва да яде храна с бучки най-късно до 8–10 месеца<sup>[2]</sup>. Изглежда, че има „прозорец“ за това<sup>[1]</sup><sup>[2]</sup>.</p>
+<p>В голямо британско проучване (ALSPAC, около 7800 деца) децата, получили храна с бучки след 9 месеца, на 7 години са яли по-малко плодове и зеленчуци и са имали повече трудности с храненето<sup>[3]</sup>.</p>
+<p>По-гъстата храна носи и повече енергия и хранителни вещества от рядката<sup>[1]</sup>.</p>
+<h3>Как да преминеш</h3>
+<ul><li>Сгъстявай постепенно: по-малко вода при пасирането, после мачкане с вилица.</li>
+<li>Смесвай новата текстура с позната храна, която бебето харесва.</li>
+<li>Давай меки парченца с размер на пръст – варен морков, тиквичка, банан, авокадо. Как да ги нарежеш – в „Поднасяне“ на всеки продукт.</li>
+<li>Стой до бебето, докато яде<sup>[4]</sup>. Без цели ядки и други храни, с които може да се задави<sup>[1]</sup>.</li>
+<li>Ако след 9–10 месеца бебето упорито отказва храна с бучки, кажи на педиатъра.</li></ul>
+<p>В приложението: при всяко хранене може да отбележиш консистенцията. Ако 2 седмици храната е само гладко пюре след 8 месеца, ще видиш напомняне.</p>`,
+src:[['WHO. Infant and young child feeding: model chapter for textbooks. Session 3: Complementary feeding. World Health Organization, 2009.','https://www.ncbi.nlm.nih.gov/books/NBK148957/'],
+['Fewtrell M, et al. Complementary Feeding: A Position Paper by the ESPGHAN Committee on Nutrition. J Pediatr Gastroenterol Nutr. 2017;64(1):119–132.','https://doi.org/10.1097/MPG.0000000000001454'],
+['Coulthard H, Harris G, Emmett P. Delayed introduction of lumpy foods to children during the complementary feeding period affects child’s food acceptance and feeding at 7 years of age. Matern Child Nutr. 2009;5(1):75–85.','https://pubmed.ncbi.nlm.nih.gov/19161546/'],
+['NHS. What to feed your baby: from around 6 months. NHS Start for Life, прегледано 2026.','https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/from-around-6-months/'],
+['NHS. What to feed your baby: 7 to 9 months. NHS Start for Life, прегледано 2026.','https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/7-to-9-months/'],
+['NHS. What to feed your baby: 10 to 12 months. NHS Start for Life, прегледано 2026.','https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/10-to-12-months/'],
+['NHS. What to feed your baby: over 12 months. NHS Start for Life, прегледано 2026.','https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/over-12-months/']]},
 
 {k:'allergens',t:'Ранно въвеждане на алергени (LEAP и EAT)',
 sum:['Ранното и редовно даване на фъстъци и яйце намалява риска от алергия към тях.',
@@ -1514,11 +1553,14 @@ function growthDrop(){
   if(za&&zb&&zb.z-za.z>=1)return `<b>Теглото пада през перцентилите</b> – от ${pFmt(zb.p)}-и (${fmtD(b.date)}) до ${pFmt(za.p)}-и (${fmtD(a.date)}). Покажи кривата на педиатъра.`;
   return null;
 }
+// При „Парчета“ бебето вече яде парченца – етапите 7 и 8 м (намачкано, първи парченца) се пропускат
+function texStage(){const m=ageM();if(m==null||m<6)return null;let r=null;TEX_STAGES.forEach(x=>{if(m>=x.m&&!(isPieces()&&(x.k==='t7'||x.k==='t8')))r=x});return r}
+const texDue=()=>{const ts=texStage();return !!textureAdvice()||!!(ts&&S.profile.texAck!==ts.k)};
 function textureAdvice(){
   const m=ageM();if(m==null||m<8)return null;
   const t=today();const meals=[];for(let i=0;i<14;i++){const d=S.days[addDays(t,-i)];if(d)(d.meals||[]).forEach(x=>{if(x.tex)meals.push(x)})}
   if(meals.length<5)return null;
-  if(meals.every(x=>x.tex==='smooth'))return `на ${m} месеца е, а последните 2 седмици храната е само гладко пюре. СЗО препоръчва около 8 месеца да преминеш към намачкана храна с бучки и меки парченца, които бебето хваща само. Започни с по-гъсто пюре, намачкано с вилица.`;
+  if(meals.every(x=>x.tex==='smooth'))return `на ${m} месеца е, а последните 2 седмици храната е само гладко пюре. ESPGHAN съветва бебето да яде храна с бучки най-късно до 8–10 месеца, а според СЗО към 8 месеца повечето бебета ядат и парченца, които хващат сами. Започни с по-гъсто пюре, после мачкай с вилица.`;
   if(m>=10&&!meals.some(x=>x.tex==='finger'||x.tex==='family'))return `на ${m} месеца е време за храна на парченца – меки, с размер на пръст: варен морков, тиквичка, банан, авокадо. Така се учи да дъвче и да се храни само.`;
   return null;
 }
@@ -1739,8 +1781,10 @@ function alertsHtml(){
   });
   const due=allergenStatus().filter(a=>a.intro&&!a.react&&a.since!=null&&a.since>=7);
   if(due.length)add(4,`<div class="alert a-info"><div><b>Дай отново:</b> ${due.map(a=>`${h(a.n)} (преди ${a.since} дни)`).join(', ')}.</div>${more('Въведените алергени се дават 1–2 пъти седмично, за да се запази поносимостта.')}</div>`);
-  const tx=textureAdvice();
-  if(tx)add(6,`<div class="alert a-info"><div><b>Консистенция:</b> ${h(tx)}</div></div>`);
+  // текстурата: изоставане по записаните хранения (по-силно) или нов етап според възрастта (до „Разбрах“)
+  const tx=textureAdvice(),ts=texStage();
+  if(tx)add(4,`<div class="alert a-trial"><div><b>Текстура:</b> ${h(tx)}</div><div class="row"><button class="btn sm" data-act="art" data-v="texture">Текстурите по месеци</button></div></div>`);
+  else if(ts&&S.profile.texAck!==ts.k)add(4,`<div class="alert a-info"><div><b>Текстура от ${ts.m} месеца: ${h(ts.t)}</b><br><span class="small">${h(ts.s)}</span></div><div class="row"><button class="btn sm primary" data-act="tex-ack" data-v="${ts.k}">Разбрах</button><button class="btn sm" data-act="art" data-v="texture">Научи повече</button></div></div>`);
   const old=(S.freezer.items||[]).filter(x=>dayDiff(x.date,today())>30);
   if(old.length)add(5,`<div class="alert a-info"><div><b>Фризер:</b> ${old.map(x=>h(dishName(x))).join(', ')} – замразено преди повече от месец. По-добре го изхвърли.</div><div><button class="btn sm" data-act="go" data-v="combos" data-s="freezer">Към фризера</button></div></div>`);
   const gd=growthDrop();
@@ -2391,6 +2435,7 @@ function learnHtml(){
   const recentReact=Object.keys(S.days).some(d=>d>=addDays(today(),-14)&&(S.days[d].meals||[]).some(m=>m.react&&m.react.length));
   if(tri.some(t=>t.reacted)||recentReact)k='reactions';
   else if(tri.some(t=>!t.reacted&&t.day<=3))k='onenew';
+  else if(texDue())k='texture';
   else if(counts().intro<3)k='start';
   else if((age==null||age>=6)&&allergenStatus().some(a=>!a.intro&&!a.react))k='allergens';
   else if(allergenStatus().filter(a=>a.intro).length>=2)k='rotation';
@@ -2540,7 +2585,7 @@ function renderMealSheet(){
   <div class="btns"><div class="field"><label class="label" for="m-date">Дата</label><input class="input" type="date" id="m-date" value="${d._date}"></div>
   <div class="field"><label class="label" for="m-time">Час</label><input class="input" type="time" id="m-time" value="${h(d.time)}"></div></div>
   <div class="field"><span class="label">Хранене</span><div class="chips">${SLOTS.map(s=>`<button class="chip ${d.slot===s[0]?'on':''}" data-act="m-slot" data-v="${s[0]}">${s[1]}</button>`).join('')}</div></div>
-  <div class="field"><span class="label">Консистенция</span><div class="chips">${TEX.map(x=>`<button class="chip ${d.tex===x[0]?'on':''}" data-act="m-tex" data-v="${x[0]}">${x[1]}</button>`).join('')}</div></div></div>`:''}
+  <div class="field"><span class="label">Консистенция</span><div class="chips">${TEX.map(x=>`<button class="chip ${d.tex===x[0]?'on':''}" data-act="m-tex" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${(()=>{const ts=texStage();return ts?`<span class="tiny muted">За възрастта: ${ts.tex.map(x=>TEX_NAME[x].toLowerCase()).join(', ')}.</span>`:''})()}</div></div>`:''}
   <div class="field"><span class="label">Какво яде и колко грама</span>
     <div class="stack" style="gap:8px" id="m-items">${itemsHtml(d)}</div>
     <div class="row"><button class="btn sm soft" data-act="m-newdish">+ ${isPieces()?'Ястие':'Пюре'} от няколко продукта</button>${d._t>=0?`<button class="btn sm" data-act="m-target" data-i="-1">Готово с ${isPieces()?'ястието':'пюрето'}</button>`:''}</div>
@@ -2846,6 +2891,7 @@ document.addEventListener('click',async e=>{
     case 'pcat':UI.pc=UI.pc===v?'':v;UI.q='';render();break;
     case 'psub':UI.psub=v;render();window.scrollTo(0,0);break;
     case 'intro-meal':closeSheet();mealSheet(today(),null,[{p:b.dataset.p,g:''}]);break;
+    case 'tex-ack':S.profile.texAck=v;bump();saveProfile();render();toast('Ще напомня пак при следващия етап');break;
     case 'style':S.profile.style=v==='pieces'?'pieces':'puree';bump();saveProfile();render();break;
     case 'daily':{const d=b.dataset.d||today();const k=b.dataset.k;const day=ensureDay(d);const x={...(day.daily||{})};
       if(x[k])delete x[k];else x[k]=1;if(Object.keys(x).length)day.daily=x;else delete day.daily;bump();saveDay(d);render();break}
